@@ -1,8 +1,11 @@
 
 from dotenv import load_dotenv
 load_dotenv()
-
 from google import genai
+from tools import read_file
+
+note = read_file("/home/sanju/harness/notes.txt")
+print(f"Note: {note}")
 
 client = genai.Client()
 
@@ -33,6 +36,7 @@ def convo(message_text):
     print(f"AI: {interaction.output_text}")
 
 
+#loop that alllows continous communication with model and agent loop calls "convo " which has api calls and other stuff 
 while True:
     message_text = input("You: ")
 
@@ -40,5 +44,10 @@ while True:
         break
 
     convo(message_text)
+    #return history type at every index/node
+    for i,his in enumerate(history):
+        print(f"History{i}:{his['type']}")
+
+
 
 
